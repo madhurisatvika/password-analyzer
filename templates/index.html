@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Password Analyzer</title>
+<style>
+body{font-family:Arial;text-align:center;background:#f4f4f4}
+.container{margin-top:100px;background:white;padding:20px;
+width:400px;margin-left:auto;margin-right:auto;border-radius:10px}
+input{padding:10px;width:80%}
+button{padding:10px;margin-top:10px}
+.result{margin-top:20px}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h2>Password Strength Analyzer 🔐</h2>
+
+<form method="POST">
+<input type="password" name="password" placeholder="Enter Password" required>
+<br>
+<button type="submit">Analyze</button>
+</form>
+
+{% if result %}
+<div class="result">
+<p>Strength: {{result.strength}}</p>
+<p>Entropy: {{result.entropy}}</p>
+<p>Dictionary Attack Risk: {{result.dict_attack}}</p>
+<p>Estimated Brute Force Time: {{result.time}} sec</p>
+</div>
+{% endif %}
+
+</div>
+</body>
+</html>
